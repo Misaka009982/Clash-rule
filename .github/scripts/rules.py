@@ -31,6 +31,17 @@ CUSTOM_API = (
     "Misaka09982/Clash/contents/Rules"
 )
 
+
+# 新增：jinxinkai/clash-ai-rules 仓库配置
+AI_RULES_API = (
+    "https://api.github.com/repos/"
+    "jinxinkai/clash-ai-rules/contents"
+)
+AI_RULES_RAW = (
+    "https://raw.githubusercontent.com/"
+    "jinxinkai/clash-ai-rules/refs/heads/master"
+)
+
 MAX_WORKERS = 10
 REQUEST_TIMEOUT = 30
 
@@ -932,6 +943,112 @@ def process_custom():
 
 
 # ============================================================
+# AI 规则处理
+# ============================================================
+def process_ai_rules():
+    """从 jinxinkai/clash-ai-rules 仓库拉取 YAML 规则并输出到 Rule/Other/AI-*"""
+    try:
+        response = requests.get(AI_RULES_API, timeout=REQUEST_TIMEOUT)
+    except requests.RequestException as e:
+        print(f"[ERROR] AI Rules API: {e}")
+        print("[KEEP] Existing AI rules")
+        return False
+
+    if response.status_code != 200:
+        print(f"[ERROR] AI Rules API HTTP {response.status_code}")
+        print("[KEEP] Existing AI rules")
+        return False
+
+    try:
+        files = response.json()
+    except ValueError:
+        print("[ERROR] Invalid AI Rules API JSON")
+        return False
+
+    if not isinstance(files, list):
+        print("[ERROR] AI Rules API response is not a list")
+        return False
+
+    current_names = set()
+    for item in files:
+        if item.get("type") != "file":
+            continue
+        filename = item.get("name", "")
+        if not filename.endswith(".yaml"):
+            continue
+
+        name = f"AI-{filename.rsplit('.', 1)[0]}"
+        current_names.add(name)
+
+        download_url = item.get("download_url")
+        if not download_url:
+            continue
+
+        try:
+            response_yaml = requests.get(download_url, timeout=REQUEST_TIMEOUT)
+        except requests.RequestException as e:
+            print(f"[ERROR] Other/{name}: {e}")
+            print(f"[KEEP] Other/{name}")
+            continue
+
+        if response_yaml.status_code != 200:
+            print(f"[HTTP {response_yaml.status_code}] Other/{name}")
+            print(f"[KEEP] Other/{name}")
+            continue
+
+        try:
+            data = yaml.safe_load(response_yaml.text) or {}
+        except yaml.YAMLError as e:
+            print(f"[ERROR] Other/{name}: invalid YAML: {e}")
+            print(f"[KEEP] Other/{name}")
+            continue
+
+        domains = set()
+        ipcidr = set()
+        payload = data.get("payload", [])
+        if not isinstance(payload, list):
+            payload = []
+
+        for rule in payload:
+            if not isinstance(rule, str):
+                continue
+            parts = [p.strip() for p in rule.split(",")]
+            if len(parts) < 2:
+                continue
+            rule_type = parts[0]
+            value = parts[1]
+            if not value:
+                continue
+
+            if rule_type == "DOMAIN":
+                domains.add(value)
+            elif rule_type == "DOMAIN-SUFFIX":
+                domains.add(f"+.{value}")
+            elif rule_type in ("IP-CIDR", "IP-CIDR6"):
+                normalized = normalize_ipcidr(value)
+                if normalized:
+                    ipcidr.add(normalized)
+
+        if not domains and not ipcidr:
+            print(f"[EMPTY] Other/{name}")
+            clear_custom_rule(name)
+            continue
+
+        write_list(
+            os.path.join(OTHER_DIR, f"{name}-domains.list"), sorted(domains)
+        )
+        write_list(
+            os.path.join(OTHER_DIR, f"{name}-ipcidr.list"), sorted(ipcidr)
+        )
+        print(
+            f"[OK] Other/{name}: {len(domains)} domains / {len(ipcidr)} ip"
+        )
+
+    # 清理上游已删除的 AI 规则文件
+    cleanup_stale_ai_rules(current_names)
+    return True
+
+# ============================================================
 # 清理已经不存在的 Custom 规则
 # ============================================================
 
@@ -990,6 +1107,21 @@ def cleanup_stale_custom_rules(
             name
         )
 
+
+def cleanup_stale_ai_rules(current_names):
+    """如果 AI 仓库中的 YAML 已删除，本地也清理对应的 AI-* 文件"""
+    if not os.path.isdir(OTHER_DIR):
+        return
+
+    existing_ai = set()
+    for filename in os.listdir(OTHER_DIR):
+        if filename.startswith("AI-") and filename.endswith("-domains.list"):
+            existing_ai.add(filename[:-len("-domains.list")])
+
+    stale = existing_ai - current_names
+    for name in sorted(stale):
+        print(f"[STALE] AI rule removed: {name}")
+        clear_custom_rule(name)
 
 # ============================================================
 # Main
@@ -1082,6 +1214,15 @@ def main():
 
     process_custom()
 
+
+    # ========================================================
+    # AI Rules (新增)
+    # ========================================================
+    print("")
+    print("=== AI Rules ===")
+    process_ai_rules()
+
+    
     # ========================================================
     # Done
     # ========================================================
