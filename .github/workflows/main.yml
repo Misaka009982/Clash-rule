@@ -84,7 +84,7 @@ jobs:
           API_URL="https://api.github.com/repos/MetaCubeX/mihomo/releases/latest"
 
           ASSET_URL=$(
-            curl -fsSL "$API_URL" |
+            curl -fsSL --retry 3 -H "Authorization: Bearer ${{ github.token }}" "$API_URL" |
             jq -r '
               .assets[]
               | select(
@@ -491,7 +491,7 @@ jobs:
           API_URL="https://api.github.com/repos/SagerNet/sing-box/releases"
 
           VERSION=$(
-            curl -fsSL "$API_URL" |
+            curl -fsSL --retry 3 -H "Authorization: Bearer ${{ github.token }}" "$API_URL" |
             jq -r '
               .[]
               | select(.prerelease == false)
