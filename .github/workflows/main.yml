@@ -9,9 +9,6 @@ on:
 permissions:
   contents: write
 
-env:
-  GITHUB_TOKEN: ${{ github.token }}
-
 jobs:
 
   build:
@@ -61,6 +58,8 @@ jobs:
       # ======================================================
 
       - name: Generate rules
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -e
 
