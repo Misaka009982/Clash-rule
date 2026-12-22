@@ -42,6 +42,9 @@ AI_RULES_RAW = (
     "jinxinkai/clash-ai-rules/refs/heads/master"
 )
 
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+API_HEADERS = {"Authorization": f"Bearer {GITHUB_TOKEN}"} if GITHUB_TOKEN else {}
+
 MAX_WORKERS = 10
 REQUEST_TIMEOUT = 30
 
@@ -512,6 +515,7 @@ def get_blackmatrix_rules():
     try:
         response = requests.get(
             BLACKMATRIX_API,
+            headers=API_HEADERS,
             timeout=REQUEST_TIMEOUT
         )
 
@@ -655,7 +659,8 @@ def process_custom():
 
     try:
         response = requests.get(
-            CUSTOM_API,
+            BLACKMATRIX_API,
+            headers=API_HEADERS,
             timeout=REQUEST_TIMEOUT
         )
 
@@ -948,7 +953,7 @@ def process_custom():
 def process_ai_rules():
     """从 jinxinkai/clash-ai-rules 仓库拉取 YAML 规则并输出到 Rule/Other/AI-*"""
     try:
-        response = requests.get(AI_RULES_API, timeout=REQUEST_TIMEOUT)
+        response = requests.get(AI_RULES_API, headers=API_HEADERS, timeout=REQUEST_TIMEOUT)
     except requests.RequestException as e:
         print(f"[ERROR] AI Rules API: {e}")
         print("[KEEP] Existing AI rules")
