@@ -659,7 +659,7 @@ def process_custom():
 
     try:
         response = requests.get(
-            BLACKMATRIX_API,
+            CUSTOM_API,
             headers=API_HEADERS,
             timeout=REQUEST_TIMEOUT
         )
