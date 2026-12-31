@@ -10,6 +10,7 @@
 +.ai21labs.com
 +.aidemos.meta.com
 +.aistudio.google.com
++.akool.com
 +.aleph-alpha.com
 +.allenai.org
 +.ampcode.ai
@@ -24,7 +25,9 @@
 +.antigravity.google.com
 +.antspace.dev
 +.anythingllm.com
++.arcads.ai
 +.arena.ai
++.arpeggi.io
 +.artbreeder.com
 +.artificialanalysis.ai
 +.assemblyai.com
@@ -39,6 +42,8 @@
 +.bfl.ai
 +.blackforestlabs.ai
 +.bolt.new
++.boomy.com
++.captions-cdn.xyz
 +.captions.ai
 +.cartesia.ai
 +.cdn-luma.com
@@ -89,6 +94,7 @@
 +.copilot.com
 +.copilot.microsoft.com
 +.copy.ai
++.creatify.ai
 +.crewai.com
 +.crixet.com
 +.cursor-cdn.com
@@ -132,6 +138,8 @@
 +.firefly.adobe.io
 +.fireworks.ai
 +.fliki.ai
++.flora.ai
++.florafauna.ai
 +.flow.google
 +.flow.google.com
 +.flowmusic.app
@@ -148,6 +156,7 @@
 +.genspark.ai
 +.githubcopilot.com
 +.glean.com
++.google.ai
 +.grammarly.com
 +.granola.ai
 +.granola.so
@@ -187,6 +196,8 @@
 +.kilo.codes
 +.kilocode.ai
 +.kiro.dev
++.kits.ai
++.kitsstorage.com
 +.krea.ai
 +.labs.google
 +.labs.google.com
@@ -224,6 +235,7 @@
 +.metaaivm.com
 +.midjourney.com
 +.mindstudio.ai
++.mirage.app
 +.mistral.ai
 +.modal.com
 +.modelcontextprotocol.com
@@ -231,6 +243,7 @@
 +.modelcontextprotocol.net
 +.modelcontextprotocol.org
 +.mozilla.ai
++.mubert.com
 +.murf.ai
 +.muse.ai
 +.nomic.ai
@@ -260,6 +273,7 @@
 +.openrouter.ai
 +.openspec.dev
 +.opncd.ai
++.opus.pro
 +.otter.ai
 +.perplexity.ai
 +.perplexity.com
@@ -310,7 +324,10 @@
 +.stability.ai
 +.stableaudio.com
 +.statsigapi.net
++.stitch.google.com
 +.stitch.withgoogle.com
++.submagic.co
++.submagic.pro
 +.sudowrite.com
 +.suno.ai
 +.suno.com
@@ -342,6 +359,7 @@
 +.wandb.ai
 +.wandb.com
 +.warp.dev
++.weavy.ai
 +.wellsaid.io
 +.wellsaidlabs.com
 +.windsurf.ai
@@ -374,6 +392,7 @@ alkalimakersuiteapplets.pa.clients6.google.com
 anthropic-com.ghost.io
 anthropic.auth0.com
 anthropic.com.cdn.cloudflare.net
+antigravity-cli-auto-updater-974169037036.us-central1.run.app
 antigravity-pa.googleapis.com
 antigravity.googleapis.com
 antigravity.static.usercontent.goog
@@ -382,6 +401,7 @@ api.statsig.com
 appsgenaiserver-pa.clients.google.com
 appsgenaiserver-pa.clients6.google.com
 appsgenaiserver-pa.googleapis.com
+arpeggi-prod-public.s3.us-west-2.amazonaws.com
 assets.msn.com
 bing-shopping.microsoft-falcon.io
 browser-intake-datadoghq.com
@@ -399,6 +419,10 @@ copilot-telemetry-service.githubusercontent.com
 copilot-telemetry.githubusercontent.com
 copilot-workspace.githubnext.com
 copilotprodattachments.blob.core.windows.net
+d-id-animations-prod.s3.us-west-2.amazonaws.com
+d-id-clips-prod.s3.us-west-2.amazonaws.com
+d-id-public-bucket.s3.us-west-2.amazonaws.com
+d-id-talks-prod.s3.us-west-2.amazonaws.com
 daily-cloudcode-pa.googleapis.com
 default.exp-tas.com
 developer.meta.com
@@ -414,8 +438,10 @@ geminiweb-pa.clients6.google.com
 images.higgs.ai
 images.workoscdn.com
 integrate.api.nvidia.com
+jetski-webchannel.googleapis.com
 js.stripe.com
 labstailwind.pa.googleapis.com
+lh3.googleusercontent.com
 llama.developer.meta.com
 location.microsoft.com
 notebooklm-pa.googleapis.com
@@ -451,8 +477,10 @@ servd-anthropic-website.b-cdn.net
 services.bingapis.com
 setup.workos.com
 static.cloudflareinsights.com
+stitch.googleapis.com
 sydney.bing.com
 us-central1-speechifymobile.cloudfunctions.net
+weave.figma.com
 webchannel-alkalimakersuite-pa.clients.google.com
 webchannel-alkalimakersuite-pa.clients6.google.com
 workos.imgix.net
